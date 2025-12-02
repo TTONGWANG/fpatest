@@ -1,0 +1,210 @@
+.navbar {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+  transition: background-color 0.3s ease;
+  &.scrolled {
+    background-color: rgba(14, 28, 49, 0.95);
+  }
+}
+.container {
+  position: relative;
+  max-width: 1240px;
+  height: 84px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mobile-menu {
+  display: none;
+}
+.logo {
+  width: 150px;
+  height: 50px;
+}
+ul {
+  display: flex;
+  color: white;
+}
+li {
+  margin: 0 15px;
+}
+.nav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  &--title {
+    cursor: pointer;
+  }
+}
+
+li:nth-child(2) .nav__item--title::after,
+li:nth-child(3) .nav__item--title::after,
+li:nth-child(4) .nav__item--title::after,
+li:nth-child(6) .nav__item--title::after {
+  content: "";
+  display: inline-block;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid currentColor;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+.nav__item--title:hover {
+  color: red;
+}
+
+li:nth-child(2) .nav__item--title:hover::after,
+li:nth-child(3) .nav__item--title:hover::after,
+li:nth-child(4) .nav__item--title:hover::after,
+li:nth-child(6) .nav__item--title:hover::after {
+  border-top-color: red;
+}
+
+.dropdown {
+  position: absolute;
+  background-color: white;
+  margin-top: 40px;
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  color: black;
+
+  &__item {
+    padding: 20px;
+    &:hover {
+      background-color: darkgray;
+    }
+  }
+}
+
+.flag {
+  width: 30px;
+  height: 30px;
+}
+
+@media (max-width: 1240px) {
+  .container {
+    font-size: 16px;
+  }
+  .flag {
+    width: 25px;
+    height: 25px;
+  }
+  .logo {
+    width: 300px;
+    height: 100px;
+  }
+}
+@media (max-width: 1124px) {
+  .logo {
+    width: 150px;
+    height: 50px;
+  }
+}
+@media (max-width: 990px) {
+  .container {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+
+    &__nav {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      &--right {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        & button:first-child {
+          width: 45px;
+          height: 45px;
+          background-color: transparent;
+          cursor: pointer;
+          background-image: url("/src/assets//img/Hamburger_icon.svg");
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          border: none;
+        }
+      }
+    }
+    &__list {
+      // display: flex;
+      flex-direction: column;
+      padding: 20px 0;
+      margin: 0 -10px -10px -10px;
+      gap: 20px;
+      color: white;
+      background-color: #0e1c31;
+      padding-left: 10px;
+      transform-origin: top;
+      transform: scaleY(0);
+      display: none;
+      transition: transform 0.3s ease;
+
+      &--item {
+        position: relative;
+        width: max-content;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        color: white;
+        cursor: pointer;
+        a {
+          position: relative;
+          width: max-content;
+        }
+        &:nth-child(2) > a::after,
+        &:nth-child(3) > a::after,
+        &:nth-child(4) > a::after,
+        &:nth-child(6) > a::after {
+          content: "";
+          position: absolute;
+          right: -15px;
+          top: 50%;
+          transform: translateY(-50%);
+          border-left: 5px solid transparent;
+          border-right: 5px solid transparent;
+          border-top: 5px solid currentColor;
+          pointer-events: none;
+        }
+      }
+    }
+    .active {
+      transform: scaleY(1);
+      display: flex;
+    }
+  }
+  .logo {
+    width: 300px;
+    height: 100px;
+  }
+  .flag {
+    width: 30px;
+    height: 30px;
+    margin-top: 4px;
+  }
+  .dropdown {
+    position: relative;
+    margin-top: 10px;
+    width: 100vw;
+    margin-left: -10px;
+    padding-left: 10px;
+    &__item {
+      padding: 20px 0;
+    }
+    a {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "navbar": {
+    "home": "首页",
+    "about": "关于我们",
+    "production": "生产",
+    "testing": "测试&稳定性",
+    "quality": "质量",
+    "service": "服务",
+    "contacts": "联系我们"
+  }
+}

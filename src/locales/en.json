@@ -1,0 +1,11 @@
+{
+  "navbar": {
+    "home": "HOME",
+    "about": "ABOUT",
+    "production": "PRODUCTION",
+    "testing": "TESTING&STABILITY",
+    "quality": "QUALITY",
+    "service": "SERVICE",
+    "contacts": "CONTACTS"
+  }
+}

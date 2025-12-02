@@ -1,0 +1,39 @@
+.quality_container {
+  position: relative;
+  &_upImg {
+    height: 100vh;
+    width: 100vw;
+    padding-top: 60px;
+    background-image: url("/src/assets/img/bg.webp");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  p {
+    position: relative;
+  }
+  .line {
+    margin: 50px 100px;
+    width: 200px;
+    height: 100px;
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    &-inter {
+      width: 100px;
+      height: 5px;
+      background: rgb(82, 78, 78);
+      position: relative;
+      &::before {
+        position: absolute;
+        content: "";
+        width: 50px;
+        height: 5px;
+        display: block;
+        background: white;
+        z-index: 10;
+      }
+    }
+  }
+}
